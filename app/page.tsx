@@ -59,6 +59,12 @@ const projects = [
     tags: ["工具", "搜索"],
     isGithub: true,
   },
+  {
+    title: "拼图工坊 Collage Studio",
+    description: "浏览器内把最多 9 张图拼成九宫格、左右或上下拼接，图片不上传",
+    url: "https://collage.stevenpub.com/",
+    tags: ["工具", "拼图"],
+  },
 ]
 
 export default function Home() {
