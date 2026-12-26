@@ -3,7 +3,16 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Mail, MessageCircle, BookOpen, Sparkles } from "lucide-react"
 
-const projects = [
+type Project = {
+  title: string
+  description: string
+  url: string
+  tags: string[]
+  isGithub?: boolean
+  hidden?: boolean
+}
+
+const projects: Project[] = [
   {
     title: "美剧精听播放器 Vibo Player",
     description: "美剧台词复读，遮蔽字幕，截图，拼图",
@@ -51,6 +60,7 @@ const projects = [
     description: "在线阅读《经济学人》杂志，提升英语阅读和商业视野",
     url: "https://stevenspage.github.io/the_economist/",
     tags: ["阅读", "新闻"],
+    hidden: true,
   },
   {
     title: "Google搜索神器",
@@ -99,9 +109,11 @@ export default function Home() {
           <section id="projects" className="scroll-mt-24">
             <h2 className="text-3xl md:text-4xl font-bold mb-8">我的项目</h2>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project, index) => (
-                <ProjectCard key={index} {...project} />
-              ))}
+              {projects
+                .filter((project) => !project.hidden)
+                .map(({ hidden: _hidden, ...project }, index) => (
+                  <ProjectCard key={index} {...project} />
+                ))}
             </div>
           </section>
 
